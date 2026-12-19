@@ -1,0 +1,38 @@
+[versions]
+kotlin = "2.5.0"
+compencil = "0.1.4"
+compencilCompiler = "0.1.1"
+filekit = "0.17.1"
+coroutines = "1.11.0"
+kotlinxIo = "0.9.3"
+xicons = "1.0.1"
+navigation = "0.1.1"
+sysinfo = "1.0.2-fixed.0.40.5"
+
+[libraries]
+compencil-runtime = { module = "cn.enaium.compencil:runtime", version.ref = "compencil" }
+compencil-ui = { module = "cn.enaium.compencil:ui", version.ref = "compencil" }
+compencil-foundation = { module = "cn.enaium.compencil:foundation", version.ref = "compencil" }
+compencil-material3 = { module = "cn.enaium.compencil:material3", version.ref = "compencil" }
+compencil-geometry = { module = "cn.enaium.compencil:geometry", version.ref = "compencil" }
+compencil-graphics = { module = "cn.enaium.compencil:graphics", version.ref = "compencil" }
+compencil-lifecycle = { module = "cn.enaium.compencil:lifecycle", version.ref = "compencil" }
+compencil-lifecycle-viewmodel = { module = "cn.enaium.compencil:lifecycle-viewmodel", version.ref = "compencil" }
+compencil-platform = { module = "cn.enaium.compencil:platform", version.ref = "compencil" }
+compencil-platform-sdl = { module = "cn.enaium.compencil:platform-sdl", version.ref = "compencil" }
+compencil-thorvg = { module = "cn.enaium.compencil:thorvg", version.ref = "compencil" }
+compencil-renderer = { module = "cn.enaium.compencil:renderer", version.ref = "compencil" }
+filekit-core = { module = "io.github.vinceglb:filekit-core", version.ref = "filekit" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-io-core = { module = "org.jetbrains.kotlinx:kotlinx-io-core", version.ref = "kotlinxIo" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+xicons-core = { module = "cn.enaium.xicons:lite-core", version.ref = "xicons" }
+xicons-remix = { module = "cn.enaium.xicons:lite-icons-remix", version.ref = "xicons" }
+navigation-runtime = { module = "cn.enaium.compencil:navigation-runtime", version.ref = "navigation" }
+navigation-ui = { module = "cn.enaium.compencil:navigation-ui", version.ref = "navigation" }
+sysinfo-kmp = { module = "cn.enaium:sysinfo-kmp", version.ref = "sysinfo" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+compencil-compiler = { id = "cn.enaium.compencil.compiler", version.ref = "compencilCompiler" }
+xicons = { id = "cn.enaium.xicons", version.ref = "xicons" }

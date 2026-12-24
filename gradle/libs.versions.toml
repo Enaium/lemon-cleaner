@@ -1,12 +1,12 @@
 [versions]
 kotlin = "2.5.0"
-compencil = "0.1.4"
+compencil = "0.1.5"
 compencilCompiler = "0.1.1"
 filekit = "0.17.1"
 coroutines = "1.11.0"
 kotlinxIo = "0.9.3"
 xicons = "1.0.1"
-navigation = "0.1.1"
+navigation = "0.1.2"
 sysinfo = "1.0.2-fixed.0.40.5"
 
 [libraries]

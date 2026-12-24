@@ -1,7 +1,10 @@
 package cn.enaium.lemon.ui
 
+import cn.enaium.compencil.foundation.LazyColumn
+import cn.enaium.compencil.foundation.LazyListScope
 import cn.enaium.compencil.geometry.Alignment
 import cn.enaium.compencil.geometry.Color
+import cn.enaium.compencil.geometry.Insets
 import cn.enaium.compencil.geometry.dp
 import cn.enaium.compencil.material3.AlertDialog
 import cn.enaium.compencil.material3.Button
@@ -24,6 +27,8 @@ import cn.enaium.compencil.ui.VerticalArrangement
 import cn.enaium.compencil.ui.background
 import cn.enaium.compencil.ui.clickable
 import cn.enaium.compencil.ui.clip
+import cn.enaium.compencil.ui.clipToBounds
+import cn.enaium.compencil.ui.fillMaxSize
 import cn.enaium.compencil.ui.fillMaxWidth
 import cn.enaium.compencil.ui.height
 import cn.enaium.compencil.ui.padding
@@ -59,6 +64,34 @@ fun PageHeader(
         ) {
             actions()
         }
+    }
+}
+
+/**
+ * Page layout with a fixed title/actions area above a clipped, scrollable list.
+ * Keeping the header outside the lazy list prevents scrolled items from drawing
+ * over (or behind) the page title on every page that scans into a long result list.
+ */
+@Composable
+fun PageScaffold(
+    title: String,
+    subtitle: String,
+    actions: @Composable () -> Unit = {},
+    content: LazyListScope.() -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(start = 24.dp, top = 18.dp, end = 24.dp, bottom = 18.dp),
+    ) {
+        PageHeader(title = title, subtitle = subtitle, actions = actions)
+        Spacer(Modifier.height(12.dp))
+        LazyColumn(
+            modifier = Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+            verticalArrangement = VerticalArrangement.spacedBy(12.dp),
+            contentPadding = Insets(bottom = 24.dp),
+            content = content,
+        )
     }
 }
 

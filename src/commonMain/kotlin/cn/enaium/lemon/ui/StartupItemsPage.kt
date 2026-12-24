@@ -1,8 +1,6 @@
 package cn.enaium.lemon.ui
 
-import cn.enaium.compencil.foundation.LazyColumn
 import cn.enaium.compencil.geometry.Alignment
-import cn.enaium.compencil.geometry.Insets
 import cn.enaium.compencil.geometry.dp
 import cn.enaium.compencil.material3.Button
 import cn.enaium.compencil.material3.Checkbox
@@ -208,26 +206,19 @@ fun StartupItemsPage(home: String, controller: StartupItemsController) {
     val pending = state.pendingAction
 
     Box(Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 18.dp),
-            verticalArrangement = VerticalArrangement.spacedBy(12.dp),
-            contentPadding = Insets(bottom = 24.dp),
+        PageScaffold(
+            title = "启动项管理",
+            subtitle = "查看登录时启动的应用与服务，安全停用或移除用户启动项",
+            actions = {
+                when {
+                    state.scanning -> OutlinedButton(onClick = { controller.cancelScan() }) { Text("停止扫描") }
+                    state.applying -> Text("正在处理", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    else -> Button(elevation = 0.dp, onClick = { controller.scan() }) {
+                        Text(if (state.items == null) "扫描启动项" else "重新扫描")
+                    }
+                }
+            },
         ) {
-            item(key = "header") {
-                PageHeader(
-                    title = "启动项管理",
-                    subtitle = "查看登录时启动的应用与服务，安全停用或移除用户启动项",
-                    actions = {
-                        when {
-                            state.scanning -> OutlinedButton(onClick = { controller.cancelScan() }) { Text("停止扫描") }
-                            state.applying -> Text("正在处理", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            else -> Button(elevation = 0.dp, onClick = { controller.scan() }) {
-                                Text(if (state.items == null) "扫描启动项" else "重新扫描")
-                            }
-                        }
-                    },
-                )
-            }
             if (busy) {
                 item(key = "progress") {
                     TaskProgressPanel(

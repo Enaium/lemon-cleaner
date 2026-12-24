@@ -1,10 +1,8 @@
 package cn.enaium.lemon.ui
 
-import cn.enaium.compencil.foundation.LazyColumn
 import cn.enaium.compencil.foundation.horizontalScroll
 import cn.enaium.compencil.foundation.rememberScrollState
 import cn.enaium.compencil.geometry.Alignment
-import cn.enaium.compencil.geometry.Insets
 import cn.enaium.compencil.geometry.dp
 import cn.enaium.compencil.material3.Button
 import cn.enaium.compencil.material3.Checkbox
@@ -43,24 +41,17 @@ fun DuplicatesPage(home: String, controller: DuplicatesController) {
     val busy = state.scanning || state.cleaning
 
     Box(Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 18.dp),
-            verticalArrangement = VerticalArrangement.spacedBy(12.dp),
-            contentPadding = Insets(bottom = 24.dp),
+        PageScaffold(
+            title = "重复文件清理",
+            subtitle = "先按文件大小筛选，再逐块比对文件内容，找出完全相同的文件",
+            actions = {
+                when {
+                    state.scanning -> OutlinedButton(onClick = { controller.cancelScan() }) { Text("停止扫描") }
+                    state.cleaning -> OutlinedButton(onClick = { controller.cancelClean() }) { Text("停止清理") }
+                    else -> Button(elevation = 0.dp, onClick = { controller.scan() }) { Text(if (groups.isEmpty()) "开始扫描" else "重新扫描") }
+                }
+            },
         ) {
-            item(key = "header") {
-                PageHeader(
-                    title = "重复文件清理",
-                    subtitle = "先按文件大小筛选，再逐块比对文件内容，找出完全相同的文件",
-                    actions = {
-                        when {
-                            state.scanning -> OutlinedButton(onClick = { controller.cancelScan() }) { Text("停止扫描") }
-                            state.cleaning -> OutlinedButton(onClick = { controller.cancelClean() }) { Text("停止清理") }
-                            else -> Button(elevation = 0.dp, onClick = { controller.scan() }) { Text(if (groups.isEmpty()) "开始扫描" else "重新扫描") }
-                        }
-                    },
-                )
-            }
 
             item(key = "controls") {
                 InfoCard {

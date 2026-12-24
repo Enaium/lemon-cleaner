@@ -13,7 +13,7 @@ xicons {
 }
 
 group = "cn.enaium.lemon"
-version = "1.0.0"
+version = "1.0.1"
 
 kotlin {
     val nativeTargets = listOf(

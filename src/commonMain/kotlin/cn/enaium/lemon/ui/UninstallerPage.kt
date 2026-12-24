@@ -1,8 +1,6 @@
 package cn.enaium.lemon.ui
 
-import cn.enaium.compencil.foundation.LazyColumn
 import cn.enaium.compencil.geometry.Alignment
-import cn.enaium.compencil.geometry.Insets
 import cn.enaium.compencil.geometry.dp
 import cn.enaium.compencil.material3.Button
 import cn.enaium.compencil.material3.Checkbox
@@ -38,24 +36,17 @@ fun UninstallerPage(platform: LemonPlatform, home: String, controller: Uninstall
     val sourceDescription = if (platform == LemonPlatform.Windows) "来自应用目录与卸载注册表" else "来自系统常用应用目录"
 
     Box(Modifier.fillMaxSize()) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 18.dp),
-            verticalArrangement = VerticalArrangement.spacedBy(12.dp),
-            contentPadding = Insets(bottom = 24.dp),
+        PageScaffold(
+            title = "应用卸载",
+            subtitle = "卸载应用并一并清理其配置、缓存与残留文件",
+            actions = {
+                when {
+                    state.scanning -> OutlinedButton(onClick = { controller.cancelScan() }) { Text("停止扫描") }
+                    state.cleaning -> OutlinedButton(onClick = { controller.cancelClean() }) { Text("停止卸载") }
+                    else -> Button(elevation = 0.dp, onClick = { controller.scan() }) { Text(if (apps.isEmpty()) "扫描应用" else "重新扫描") }
+                }
+            },
         ) {
-            item(key = "header") {
-                PageHeader(
-                    title = "应用卸载",
-                    subtitle = "卸载应用并一并清理其配置、缓存与残留文件",
-                    actions = {
-                        when {
-                            state.scanning -> OutlinedButton(onClick = { controller.cancelScan() }) { Text("停止扫描") }
-                            state.cleaning -> OutlinedButton(onClick = { controller.cancelClean() }) { Text("停止卸载") }
-                            else -> Button(elevation = 0.dp, onClick = { controller.scan() }) { Text(if (apps.isEmpty()) "扫描应用" else "重新扫描") }
-                        }
-                    },
-                )
-            }
 
             if (state.scanning) {
                 item(key = "scan-progress") {

@@ -20,6 +20,17 @@ import cn.enaium.lemon.platform.currentPlatform
 import cn.enaium.lemon.platform.loadPlatformTextEngine
 import cn.enaium.lemon.ui.AppControllers
 import cn.enaium.lemon.ui.LemonApp
+import cn.enaium.lemon.ui.StartupItemsController
+import cn.enaium.lemon.ui.StartupItemsPage
+import cn.enaium.lemon.ui.StartupItemsState
+import cn.enaium.lemon.platform.StartupItem
+import cn.enaium.lemon.platform.StartupItemKind
+import cn.enaium.lemon.platform.StartupItemScope
+import cn.enaium.compencil.ui.PointerEvent
+import cn.enaium.compencil.ui.PointerEventType
+import cn.enaium.compencil.geometry.Offset
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import cn.enaium.lemon.engine.scanSimilarPhotos
 import cn.enaium.lemon.ui.ProgressState
 import cn.enaium.lemon.ui.TaskProgressPanel
@@ -185,6 +196,51 @@ class UiRenderTest {
             composition.close()
             engine?.close()
             PlatformFile(root).delete(mustExist = false, recursively = true)
+        }
+    }
+
+    @Test
+    fun pageHeaderStaysFixedAboveScrolledResults() {
+        val engine = loadPlatformTextEngine()
+        val composition = freshComposition(engine)
+        try {
+            val items = (0 until 30).map { index ->
+                StartupItem(
+                    id = "item-$index",
+                    name = "Lemon Startup ${index.toString().padStart(2, '0')}",
+                    path = "/Users/demo/Library/LaunchAgents/lemon-$index.plist",
+                    kind = StartupItemKind.Application,
+                    scope = StartupItemScope.User,
+                    enabled = true,
+                    canDisable = true,
+                    canRemove = true,
+                    detail = "/usr/bin/true",
+                )
+            }
+            val controller = StartupItemsController(LemonPlatform.MacOS, "/Users/demo", CoroutineScope(Dispatchers.Unconfined))
+            controller.state.value = StartupItemsState(items = items, warnings = listOf("platform hint"))
+            composition.setContent { MaterialTheme { StartupItemsPage("/Users/demo", controller) } }
+            repeat(2) { composition.render(1000, 618) }
+            val firstFrame = composition.render(1000, 618)
+            val titleBefore = firstFrame.commands.filterIsInstance<DrawCommand.DrawText>()
+                .first { draw -> draw.layout.lines.any { it.text.contains("启动项管理") } }
+            val titleYBefore = titleBefore.origin.y
+
+            repeat(24) {
+                composition.pointerEvent(PointerEvent(PointerEventType.Scroll, Offset(500f, 350f), scrollDelta = 120f))
+                composition.render(1000, 618)
+            }
+            val scrolledFrame = composition.render(1000, 618)
+            val scrolledTexts = drawText(scrolledFrame)
+            assertTrue(scrolledTexts.any { it.contains("Lemon Startup 24") || it.contains("Lemon Startup 25") }, "list must scroll: $scrolledTexts")
+            val titleAfter = scrolledFrame.commands.filterIsInstance<DrawCommand.DrawText>()
+                .first { draw -> draw.layout.lines.any { it.text.contains("启动项管理") } }
+            assertEquals(titleYBefore, titleAfter.origin.y, "page header must stay fixed while results scroll")
+            assertTrue(drawText(scrolledFrame).any { it.contains("重新扫描") }, "page header actions must remain visible")
+            writeScreenshot("build/screenshots/16-startup-results-scrolled.png", scrolledFrame, 1000, 618)
+        } finally {
+            composition.close()
+            engine?.close()
         }
     }
 
